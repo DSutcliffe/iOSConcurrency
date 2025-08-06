@@ -42,10 +42,17 @@ struct PostsListView: View {
             .navigationTitle("Posts")
             .navigationBarTitleDisplayMode(.inline)
             .listStyle(.plain)
-            .onAppear {
+            
+            /// Async & Await
+            .task {
                 viewModel.userId = userId
-                viewModel.fetchPosts()
+                await viewModel.fetchPosts()
             }
+            /// Completion Handler
+//            .onAppear {
+//                viewModel.userId = userId
+//                viewModel.fetchPosts()
+//            }
         }
     }
 }

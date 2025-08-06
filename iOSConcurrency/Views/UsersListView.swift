@@ -43,9 +43,15 @@ struct UsersListView: View {
             })
             .navigationTitle("Users")
             .listStyle(.plain)
-            .onAppear {
-                viewModel.fetchUsers()
+            
+            /// Async & Await
+            .task {
+                await viewModel.fetchUsers()
             }
+            /// Completion Handler
+//            .onAppear {
+//                viewModel.fetchUsers()
+//            }
         }
     }
 }
